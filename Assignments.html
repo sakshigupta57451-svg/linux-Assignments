@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title> Sakshi Linux Assignment</title>
+<style>
+:root{color-scheme:light;--bg:#eef2f7;--card:#fff;--ink:#17233a;--soft:#5b6780;--line:#d3dae6;--blue:#2456d6;--on:#fff;--term:#14213d;--termink:#d9f2e6}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1726;--card:#182236;--ink:#e8edf7;--soft:#9eabc4;--line:#2c3953;--blue:#7ea2ff;--on:#0f1726;--term:#070d1a}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:28px 20px 12px;max-width:1100px;margin:auto}
+h1{margin:0 0 4px;font-size:2rem}
+p{margin:0;color:var(--soft)}
+main{max-width:1100px;margin:auto;padding:12px 20px 40px;display:grid;grid-template-columns:260px 1fr;gap:20px}
+nav{display:flex;flex-direction:column;gap:4px}
+button{font:inherit;cursor:pointer;border-radius:6px}
+nav button{text-align:left;padding:10px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+nav button[aria-current=true]{background:var(--blue);border-color:var(--blue);color:var(--on)}
+section{min-width:0}
+h2{margin:0 0 4px}
+pre{background:var(--term);color:var(--termink);padding:16px;border-radius:8px;overflow:auto;font:14px/1.55 Consolas,monospace;tab-size:4}
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
+form{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+label{font-size:.85rem;color:var(--soft)}
+input{width:100%;padding:8px;margin-top:4px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+.run{padding:9px 24px;border:0;background:var(--blue);color:var(--on);align-self:end}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+output{display:block;margin-top:12px;font:600 1rem Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:700px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>Sakshi linux Assignment</h1><p>Programs 3 to 14. Pick one, read the code, enter values and run it.</p></header>
+<main>
+<nav id="nav"></nav>
+<section>
+<h2 id="title"></h2>
+<pre id="code"></pre>
+<div class="box"><form id="form"></form><output id="out" aria-live="polite"></output></div>
+</section>
+</main>
+<script>
+const CODE = ["echo \"Enter Three Digit Number\"\nread number\n\nsum=0\n\nwhile [ $number -gt 0 ]\ndo\n\tdigit=$((number%10))\n\tsum=$((sum+digit))\n\tnumber=$((number/10))\ndone\n\necho \"Sum of Three Digit Number is $sum\"", "echo \"Marks of Subject One\"\nread m1\n\necho \"Marks of Subject Two\"\nread m2\n \necho \"Marks of Subject Three\"\nread m3\n\ntotal=$((m1+m2+m3))\nper=$((total*100/300))\n\necho \"Total Marks are $total\"\necho \"Percentage is $per%\"", "echo \"Enter First Number\"\nread n1\necho \"Enter Second Number\"\nread n2\n\nif [ $n1 -gt $n2 ]\nthen\n\techo \"Largest Number is - $n1\"\nelse\n\techo \"Largest Number is - $n2\"\nfi", "echo \"Age1\"\nread a1\necho \"Age2\"\nread a2\necho \"Age3\"\nread a3\n\nif [ $a1 -gt $a2 ] && [ $a1 -gt $a3 ]\nthen \n\tlargest=$a1\nelif [ $a2 -gt $a1 ] && [ $a2 -gt $a3 ]\nthen\n\tlargest=$a2\nelse\n\tlargest=$a3\nfi\nif [ $a1 -lt $a2 ] && [ $a1 -lt $a3 ]\nthen\n        younger=$a1\nelif [ $a2 -lt $a1 ] && [ $a2 -lt $a3 ]\nthen\n        younger=$a2\nelse\n        younger=$a3\nfi\n\ndif=$((largest-younger))\necho \"Eldest age is $largest\"\necho \"Youngest Age is $younger\"\necho \"Difference is $dif\"", "echo \"Enter First Number\"\nread a\n\necho \"Enter Second Number\"\nread b\n\necho \"Enter Operator (+,-,/,*)\"\nread op\n\ncase $op in\n        +)\n                result=$((a+b))\n                ;;\n        -)\n                result=$((a-b))\n                ;;\n        /)\n\n                result=$((a/b))\n                ;;\n        \\*)\n                result=$((a*b))\n                ;;\n        *)\n                echo \"Invalid Operator\"\n                ;;\nesac\n\necho \"Result for ($op) is $result\"", "echo \"Enter Number\"\nread n\n\ni=1\nfact=1\n\nwhile [ $i -le $n ]\ndo\n        fact=$((fact*i))\n        i=$((i+1))\ndone\n\necho \"Factorial of $n is $fact\"", "echo \"Enter a Number\"\nread num\nrev=0\ntemp=$num\nwhile [ $num -gt 0 ]\ndo\n     digit=$((num%10))\n     rev=$((rev*10+digit))\n     num=$((num/10))\ndone\n\necho \"Reverse of $temp is $rev\"", "echo \"Enter 10 Numbers\"\nfor ((i=0;i<10;i++))\ndo\n\tread arr[$i]\ndone\nfor((i=0;i<10;i++))\ndo\n\tfor((j=0;j<9-i;j++))\n\tdo\n\t\tif [ ${arr[$j]} -gt ${arr[$((j+1))]} ] \n\t\tthen\n\t\t\ttemp=${arr[$j]}\n\t\t\tarr[$j]=${arr[$((j+1))]}\n\t\t\tarr[$((j+1))]=$temp\n\t\tfi\n\tdone\ndone\nfor value in \"${arr[@]}\"\ndo\n\techo -n \"$value \"\ndone", "echo \"Enter 10 Number\"\n\nfor ((i=0; i<10; i++))\ndo\n        read arr[$i]\ndone\ncount=0\n\nfor ((i=0; i<10; i++))\ndo\n        num=${arr[$i]}\n        flag=0\n\n        if [ $num -gt 1 ]\n        then\n                for ((j=2; j<num; j++))\n                do\n                        if [ $((num % j)) -eq 0 ]\n                        then\n                                flag=1\n                                break\n                        fi\n                done\n                if [ $flag -eq 0 ]\n                then\n                        count=$((count+1))\n                fi\n        fi\ndone\necho \"Total Prime Numbers Are = $count\"", "echo \"Enter First String -- \"\nread s1\necho \"Enter Second String -- \"\nread s2\necho \"Concatenated String is - $s1 $s2\"", "echo \"Enter A String\"\nread s\nupper=${s^^}\nlow=${s,,}\necho \"UpperCase = $upper\"\necho \"LowerCase = $low\"", "echo \"Enter A number\"\nread num\n\ntemp=$num\nsum=0\nlen=${#num}\n\nwhile [ $temp -gt 0 ]\ndo\n        digit=$((temp%10))\n        power=$((digit**len))\n        sum=$((sum+power))\n        temp=$((temp/10))\ndone\n\nif [ $sum -eq $num ]\nthen\n        echo \"$num Is Armstrong Number\"\nelse\n        echo \"$num Is Not A Armstrong Number\"\nfi"];
+// The browser cannot run Bash, so each run() repeats the script's logic in JavaScript.
+const int = s => { if (!/^-?\d+$/.test(s.trim())) throw Error("Please enter whole numbers only."); return BigInt(s.trim()); };
+const wrap = n => BigInt.asIntN(64, n);   // Bash uses 64-bit integers
+const digits = n => { const d = []; while (n > 0n) { d.push(n % 10n); n /= 10n; } return d; };
+const ten = label => Array.from({length:10}, (_, i) => label + " " + (i + 1));
+const P = [
+ {t:"Sum of digits", f:["Three digit number"], run:v=>"Sum of Three Digit Number is " + digits(int(v[0])).reduce((a,b)=>a+b,0n)},
+ {t:"Total and percentage", f:["Subject 1","Subject 2","Subject 3"], run:v=>{const s=v.map(int).reduce((a,b)=>a+b);return `Total Marks are ${s}\nPercentage is ${s*100n/300n}%`}},
+ {t:"Larger of two numbers", f:["First number","Second number"], run:v=>{const[a,b]=v.map(int);return "Largest Number is - "+(a>b?a:b)}},
+ {t:"Eldest and youngest age", f:["Age 1","Age 2","Age 3"], run:v=>{const[a,b,c]=v.map(int);
+   const big=a>b&&a>c?a:b>a&&b>c?b:c, small=a<b&&a<c?a:b<a&&b<c?b:c;
+   return `Eldest age is ${big}\nYoungest Age is ${small}\nDifference is ${big-small}`}},
+ {t:"Calculator", f:["First number","Second number","Operator (+ - * /)"], run:v=>{const a=int(v[0]),b=int(v[1]),op=v[2].trim();
+   if(!["+","-","*","/"].includes(op)) return "Invalid Operator";
+   if(op=="/"&&b==0n) return "Cannot divide by 0";
+   const r=op=="+"?a+b:op=="-"?a-b:op=="*"?a*b:a/b;
+   return `Result for (${op}) is ${wrap(r)}`}},
+ {t:"Factorial", f:["Number"], run:v=>{const n=int(v[0]);if(n>1000n)throw Error("Enter 1000 or less.");let r=1n;for(let i=1n;i<=n;i++)r=wrap(r*i);return `Factorial of ${n} is ${r}`}},
+ {t:"Reverse a number", f:["Number"], run:v=>{const n=int(v[0]);return `Reverse of ${n} is ${digits(n).reduce((r,d)=>wrap(r*10n+d),0n)}`}},
+ {t:"Sort 10 numbers", f:ten("Number"), run:v=>v.map(int).sort((a,b)=>a<b?-1:a>b?1:0).join(" ")},
+ {t:"Count prime numbers", f:ten("Number"), run:v=>"Total Prime Numbers Are = "+v.map(int).filter(n=>{if(n>1000000000000n)throw Error("Use smaller numbers.");if(n<2n)return false;for(let j=2n;j*j<=n;j++)if(n%j==0n)return false;return true}).length},
+ {t:"Join two strings", f:["First string","Second string"], run:v=>`Concatenated String is - ${v[0]} ${v[1]}`},
+ {t:"Uppercase and lowercase", f:["String"], run:v=>`UpperCase = ${v[0].toUpperCase()}\nLowerCase = ${v[0].toLowerCase()}`},
+ {t:"Armstrong number", f:["Number"], run:v=>{const n=int(v[0]),d=digits(n),len=BigInt(v[0].trim().length);if(len>20n)throw Error("Use a smaller number.");
+   const s=d.reduce((a,x)=>wrap(a+x**len),0n);return `${n} Is ${s==n?"":"Not A "}Armstrong Number`}}
+];
+const $ = id => document.getElementById(id);
+let cur = 0;
+function show(i){
+  cur = i;
+  [...$("nav").children].forEach((b,j)=>b.setAttribute("aria-current", i==j));
+  $("title").textContent = `Program ${i+3}: ${P[i].t}`;
+  $("code").textContent = CODE[i];
+  $("out").textContent = "";
+  $("form").innerHTML = P[i].f.map(l=>`<label>${l}<input required></label>`).join("") + '<button class="run">Run program</button>';
+}
+P.forEach((p,i)=>{const b=document.createElement("button");b.textContent=`${i+3}. ${p.t}`;b.onclick=()=>show(i);$("nav").append(b)});
+$("form").onsubmit = e => {
+  e.preventDefault();
+  const v = [...$("form").querySelectorAll("input")].map(x=>x.value);
+  try { $("out").textContent = P[cur].run(v); } catch(err) { $("out").textContent = err.message; }
+};
+show(0);
+</script>
+</body>
+</html>
